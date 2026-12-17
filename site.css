@@ -30,12 +30,15 @@ nav a:hover,nav button:hover,footer a:hover,.profile a:hover{color:var(--sky)}
 .menu{display:none}
 .hero{overflow:hidden}
 .profile{min-height:320px;display:grid;grid-template-columns:212px 1fr;align-content:center;align-items:center;gap:20px 32px;position:relative;isolation:isolate}
-.density{position:absolute;top:50%;left:49%;width:720px;transform:translateY(-50%);height:auto;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 91%,transparent)}
+.density{position:absolute;top:50%;left:49%;width:720px;transform:translateY(-50%);height:auto;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent 8%,#000 23%,#000 91%,transparent)}
 .portrait{width:100%;height:auto;border-radius:12px;grid-row:1/3}
 .identity{display:grid;gap:9px;justify-items:start;align-self:end}
 h1{font-size:48px;line-height:57px;font-weight:600;letter-spacing:-1.9px}
 .role{font-weight:500;font-size:18px;line-height:26px}
 .university{font-size:17px;color:#d1e1f4;line-height:24px}
+/* Profile symbols from Font Awesome 5 (fontawesome.com) and Academicons
+   (jpswalsh.github.io/academicons), licensed under CC BY 4.0.
+   https://creativecommons.org/licenses/by/4.0/ */
 .profile-link{gap:7px;font-size:15px;line-height:21px;color:var(--sky)}
 .profiles{gap:20px;align-self:start}
 .profiles a{gap:6px;color:white;font-size:14px;font-weight:500;line-height:22px}
@@ -45,7 +48,7 @@ h1{font-size:48px;line-height:57px;font-weight:600;letter-spacing:-1.9px}
 h2,h3{color:var(--ink);font-weight:600}
 h2{font-size:30px;line-height:39px;letter-spacing:-.7px}
 .feature{gap:17px;padding-block:32px 42px}
-.kicker{font-size:14px;line-height:20px}
+.kicker{font-size:14px;line-height:20px;flex-wrap:wrap;gap:4px 12px}
 .kicker>span:first-child{font-size:12px;color:var(--blue);letter-spacing:1.5px;font-weight:600}
 .kicker b{font-weight:600;text-transform:uppercase}
 .kicker>span:first-child:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;background:#dc554a;vertical-align:1px}
@@ -87,7 +90,7 @@ html:has(#more[open]){overflow:hidden}
 @media(min-width:1480px){.density{width:780px}}
 @media(max-width:1150px){
  .profile{grid-template-columns:clamp(150px,17vw,198px) 1fr;column-gap:24px;min-height:300px}
- .density{left:48%;width:66vw;mask-image:linear-gradient(90deg,transparent 9%,black 30%)}
+ .density{left:48%;width:66vw;mask-image:linear-gradient(90deg,transparent 15%,black 33%)}
  h1{font-size:42px;line-height:48px}
  nav{gap:18px}
 }
@@ -101,17 +104,17 @@ html:has(#more[open]){overflow:hidden}
  .profile{min-height:282px;row-gap:15px}
  .identity{gap:5px}
  .role,.university{font-size:16px}
- .density{left:51%;width:63vw;mask-image:linear-gradient(90deg,transparent 9%,black 36%),linear-gradient(transparent,black 14%,black 86%,transparent);mask-composite:intersect}
+ .density{left:51%;width:63vw;mask-image:linear-gradient(90deg,transparent 25%,black 39%),linear-gradient(transparent,black 14%,black 86%,transparent);mask-composite:intersect}
  .entry{grid-template-columns:143px 1fr;gap:24px}
  .logo img{max-width:100%}
  .org{align-items:start;flex-direction:column;gap:2px}
 }
 @media(max-width:780px){
- .profile{grid-template-columns:135px 1fr;min-height:0;padding:28px 0 0;row-gap:16px}
+ .profile{grid-template-columns:135px minmax(0,1fr);min-height:0;padding:28px 0 0;row-gap:16px}
  .identity{align-self:center}
  .profiles{grid-column:1/-1;justify-content:start;gap:24px}
  .portrait{grid-row:1}
- .density{position:relative;grid-column:1/-1;grid-row:3;width:min(115vw,640px);height:auto;top:auto;left:50%;transform:translateX(-50%);margin-top:-10px;margin-bottom:-12px;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(transparent,#000 13%);mask-composite:intersect}
+ .density{position:relative;grid-column:1/-1;grid-row:3;width:min(115vw,640px);height:auto;top:auto;left:auto;justify-self:center;transform:none;margin-top:-10px;margin-bottom:-12px;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 90%,transparent),linear-gradient(transparent,#000 13%);mask-composite:intersect}
  .bio{font-size:17px;line-height:28px}
  .entry{grid-template-columns:1fr;gap:4px}
  .entry>.logo{justify-content:start;height:44px}
@@ -126,7 +129,7 @@ html:has(#more[open]){overflow:hidden}
  .head-row{min-height:62px}
  .brand{gap:11px;font-size:15px}.brand span{padding-left:11px}.brand img{width:87px}
  .menu{font-size:14px}
- .profile{grid-template-columns:clamp(84px,27vw,127px) 1fr;gap:18px clamp(12px,4.8vw,22px);padding-top:26px}
+ .profile{grid-template-columns:clamp(84px,27vw,127px) minmax(0,1fr);gap:18px clamp(12px,4.8vw,22px);padding-top:26px}
  .portrait{border-radius:9px}
  h1{font-size:clamp(25px,7.7vw,34px);line-height:1.25;letter-spacing:-1px}
  .role,.university{font-size:clamp(12px,3.33vw,15px);line-height:1.5}
@@ -150,7 +153,7 @@ html:has(#more[open]){overflow:hidden}
 @media(max-width:365px){
  .profile{column-gap:12px}.profiles{gap:13px}.profiles .profile-link{font-size:11px}
  .brand{font-size:14px}.brand img{width:78px}.menu{padding-inline:0}
- .kicker{font-size:11px}.kicker>span:first-child{letter-spacing:.35px}
+ .kicker{font-size:12px;align-items:flex-start;flex-direction:column}.kicker>span:first-child{letter-spacing:1px}
  .kicker>span:first-child:before{margin-right:5px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
