@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Xiaohang Ma · Mathematics at UConn</title>
+  <meta name="description" content="Xiaohang Ma, Ph.D. candidate in mathematics at the University of Connecticut. Research on nonlinear filtering, stochastic control, and conditional sampling with generative models.">
+  <meta name="theme-color" content="#000e2f">
+  <meta property="og:title" content="Xiaohang Ma · Mathematics at UConn">
+  <meta property="og:description" content="Stochastic control, nonlinear filtering and generative modeling. Explore FV-Inv image editing results, publications and research experience.">
+  <meta property="og:image" content="https://mxhdtc.github.io/fv-inv.jpg">
+  <link rel="canonical" href="https://mxhdtc.github.io/">
+  <link rel="icon" type="image/svg+xml" href="density.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="compare.css">
+  <script src="compare.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap head-row">
+      <a href="https://math.uconn.edu/" class="brand"><img src="uconn.svg" alt="UConn" width="110" height="24"><span>Mathematics</span></a>
+      <button class="menu" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="#news">News</a>
+        <button data-more aria-haspopup="dialog">More <span aria-hidden="true">+</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section id="about" aria-labelledby="name">
+      <div class="hero">
+        <div class="wrap profile">
+          <img class="density" src="density.svg" width="720" height="340" alt="">
+          <img class="portrait" src="xiaohang-ma.webp" width="212" height="212" alt="Xiaohang Ma" fetchpriority="high">
+          <div class="identity">
+            <h1 id="name">Xiaohang Ma</h1>
+            <p class="role">Ph.D. candidate in Mathematics</p>
+            <a class="university" href="https://math.uconn.edu/person/xiaohang-ma/">University of Connecticut</a>
+            <a href="mailto:xiaohang.ma@uconn.edu" class="profile-link"><img src="mail.svg" width="17" height="17" alt="">xiaohang.ma@uconn.edu</a>
+          </div>
+          <div class="profiles">
+            <a href="https://scholar.google.com/citations?user=yypGFgEAAAAJ&amp;hl=en" class="profile-link"><img src="scholar.svg" width="17" height="17" alt="">Google Scholar</a>
+            <a href="https://github.com/mxhdtc" class="profile-link"><img src="github.svg" width="17" height="17" alt="">GitHub</a>
+            <a href="https://www.linkedin.com/in/xiaohang-ma-03a016293/" class="profile-link"><img src="linkedin.svg" width="17" height="17" alt="">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <p class="wrap bio">I study how to infer hidden states from noisy observations and use those estimates to make decisions. At UConn, I work with <a href="https://gang-george.yin.github.io/">Professor George Yin</a> on nonlinear filtering and optimal stopping. I also use stochastic control to guide conditional sampling in diffusion and flow-matching models.</p>
+    </section>
+    <div class="wrap">
+      <section class="block feature" id="research" aria-labelledby="research-title">
+        <div class="kicker"><span><b>Featured<span class="wide"> work</span></b> &nbsp;/&nbsp; FV-Inv</span><span>Manuscript under review</span></div>
+        <div>
+          <h2 id="research-title">Inversion by Iterative Trajectory Calibration for <span>Rectified-Flow</span> Image Editing</h2>
+          <p class="byline">Xiaohang Ma, X. Hu, and P. Xu</p>
+        </div>
+        <figure>
+          <a class="figure-link" href="fv-inv.jpg" data-compare="2" aria-haspopup="dialog" aria-label="Compare the eight FV-Inv edits">
+            <img src="fv-inv.jpg" width="2480" height="833" alt="Eight source and edited pairs showing a word replacement, watercolor style, a second kite, a vase reshaped, a swan replacing a duck, a green lizard, a new background and an umbrella removed.">
+          </a>
+          <figcaption><span>Source images from FlowEdit and HQ-Edit.</span><a href="fv-inv.jpg" data-compare="2" aria-haspopup="dialog">Compare edits <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <p class="summary">How can an image editor add a second kite without changing the sky? FV-Inv treats intermediate states along the inversion trajectory as noisy observations. It uses them to calibrate the model’s path, then reuses those corrections when the prompt changes.</p>
+      </section>
+      <section class="block" id="experience">
+        <h2>Research experience</h2>
+        <article class="entry experience-row">
+          <div class="logo"><img src="nus.jpg" alt="" loading="lazy" width="118" height="58"></div>
+          <div>
+            <div class="org"><h3><a href="https://www.nus.edu.sg/">National University of Singapore</a></h3><p class="date">Jun – Jul 2026</p></div>
+            <p class="position">Visiting Researcher · Learning and Vision Laboratory</p>
+            <p>I developed FV-Inv for rectified-flow image editing and implemented it in PyTorch for FLUX.1-dev. I also study posterior sampling with diffusion priors for imaging inverse problems.</p>
+          </div>
+        </article>
+        <article class="entry experience-row">
+          <div class="logo"><img src="brookhaven.svg" alt="" loading="lazy" width="161" height="41"></div>
+          <div>
+            <div class="org"><h3><a href="https://www.bnl.gov/staff/yuemeng">Brookhaven National Laboratory</a></h3><p class="date">Jun – Aug 2025</p></div>
+            <p class="position">Visiting Research Intern · Power System Modeling Group</p>
+            <p>Working with Dr. Meng Yue, I built a Gaussian process surrogate for a solar inverter simulator. We used diffusion score matching and variational inference to estimate six parameters from power measurements.</p>
+          </div>
+        </article>
+        <article class="entry experience-row">
+          <div class="logo"><img src="uconn.svg" alt="" loading="lazy" width="120" height="27"></div>
+          <div>
+            <div class="org"><h3><a href="https://math.uconn.edu/person/xiaohang-ma/">University of Connecticut</a></h3><p class="date">Doctoral research</p></div>
+            <p class="position">Graduate Research Assistant · Department of Mathematics</p>
+            <p>With Professor George Yin, I study nonlinear filtering and optimal stopping in systems that switch between hidden regimes. Applications include detecting power grid contingencies and changes in asset prices.</p>
+          </div>
+        </article>
+      </section>
+      <section class="block" id="publications">
+        <h2>Publications</h2>
+      <article class="entry">
+        <p class="date">2026</p>
+        <div>
+          <h3><a href="https://doi.org/10.1109/PMAPS70385.2026.11762323">Bayesian Parameter Estimation for Dynamic Inverter-Based Resource Models Using Diffusion Score Matching Variational Inference <span aria-hidden="true">↗</span></a></h3>
+          <p>X. Ma, B. Tan, S. Jang, M. Yue</p>
+          <p class="venue">International Conference on Probabilistic Methods Applied to Power Systems (PMAPS)</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">2026</p>
+        <div>
+          <h3><a href="https://doi.org/10.3934/mcrf.2025047">Strong Convergence of Truncated Implicit Euler–Maruyama Algorithms for the Wonham Filters <span aria-hidden="true">↗</span></a></h3>
+          <p>X. Ma, X. Mao, L. Y. Wang, G. Yin</p>
+          <p class="venue">Mathematical Control and Related Fields 19, 16–31</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">2025</p>
+        <div>
+          <h3><a href="https://doi.org/10.1109/TAC.2025.3561180">Classification of Stochastic Systems: Deep Learning and Hypothesis Testing <span aria-hidden="true">↗</span></a></h3>
+          <p>Q. Zhang, X. Ma, G. Yin</p>
+          <p class="venue">IEEE Transactions on Automatic Control 70, 6641–6655</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">2024</p>
+        <div>
+          <h3><a href="https://doi.org/10.1016/j.nahs.2024.101507">Numerical Solutions of Optimal Stopping Problems for a Class of Hybrid Stochastic Systems <span aria-hidden="true">↗</span></a></h3>
+          <p>P. A. Ernst, X. Ma, M. H. Nazari, H. Qian, L. Y. Wang, G. Yin</p>
+          <p class="venue">Nonlinear Analysis: Hybrid Systems 53, 101507</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">2023</p>
+        <div>
+          <h3><a href="https://doi.org/10.1109/ICTC57116.2023.10154790">Numerical Solutions for Detecting Contingency in Modern Power Systems <span aria-hidden="true">↗</span></a></h3>
+          <p>X. Ma, H. Qian, L. Y. Wang, M. H. Nazari, G. Yin</p>
+          <p class="venue">Information Communication Technologies Conference (ICTC), 390–395</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">2021</p>
+        <div>
+          <h3><a href="https://doi.org/10.1093/bib/bbab079">Bridging Heterogeneous Mutation Data to Enhance Disease Gene Discovery <span aria-hidden="true">↗</span></a></h3>
+          <p>K. Zhou, Y. Wang, K. B. Cohen, J.-D. Kim, X. Ma, Z. Shen, X. Meng, J. Xia</p>
+          <p class="venue">Briefings in Bioinformatics 22(5), bbab079</p>
+        </div>
+      </article>
+        <h3 class="group-heading">Manuscripts and preprints</h3>
+      <article class="entry">
+        <p class="date">Under revision</p>
+        <div>
+          <h3><a href="https://www2.math.uconn.edu/%7Emostovyi/dualOS.pdf">Duality for Optimal Stopping in Continuous Time <span aria-hidden="true">↗</span></a></h3>
+          <p>X. Ma, O. Mostovyi</p>
+          <p class="venue">SIAM Journal on Control and Optimization</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">Preprint</p>
+        <div>
+          <h3>Partially Observed Quickest Detection of a Change Point in Asset-Price Micromovements</h3>
+          <p>X. Ma, G. Yin, Y. Zeng</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">Preprint</p>
+        <div>
+          <h3>A Variational Approach to Path-Space Posterior Sampling with Diffusion Priors for Inverse Problems</h3>
+          <p>X. Ma, X. Hu</p>
+        </div>
+      </article>
+      </section>
+      <section class="block" id="education">
+        <h2>Education</h2>
+      <article class="entry">
+        <p class="date">May 2027 (expected)</p>
+        <div>
+          <h3>Ph.D. in Mathematics</h3>
+          <p>University of Connecticut · Advisor: <a href="https://gang-george.yin.github.io/">Professor George Yin</a></p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">May 2021</p>
+        <div>
+          <h3>B.S. in Finance</h3>
+          <p>Huazhong University of Science and Technology</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">May 2021</p>
+        <div>
+          <h3>B.S. in Information and Computing Science</h3>
+          <p>Huazhong Agricultural University</p>
+        </div>
+      </article>
+      </section>
+      <section class="block" id="news">
+        <h2>News and talks</h2>
+      <article class="entry">
+        <p class="date">Sep 2026</p>
+        <div>
+          <h3>Bayesian Parameter Estimation for Dynamic Inverter-Based Resource Models</h3>
+          <p>Talk and poster · PMAPS · Salt Lake City, UT</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">May 2026</p>
+        <div>
+          <h3>Duality for Optimal Stopping in Continuous Time</h3>
+          <p>Talk · New England Statistics Symposium · Storrs, CT</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="date">Apr 2025</p>
+        <div>
+          <h3>Averaging Principle for Pathwise Stochastic Optimal Control with Two-Time-Scale Markovian Regime Switching</h3>
+          <p>Talk · AMS Spring Eastern Sectional Meeting · Hartford, CT</p>
+        </div>
+      </article>
+        <button class="earlier" data-more="earlier" aria-haspopup="dialog">Earlier talks and posters <span aria-hidden="true">+</span></button>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap foot-row"><span>© Xiaohang Ma &nbsp; · &nbsp; Storrs, CT</span><a href="#top">Back to top &nbsp;↑</a></div></footer>
+  <dialog id="more" aria-labelledby="more-title">
+    <div class="dialog-bar"><h2 id="more-title">More</h2><button autofocus aria-label="Close additional information">Close &nbsp;×</button></div>
+    <section><h3>Research interests</h3><p>Nonlinear filtering and optimal stopping, stochastic control, reinforcement learning under partial observation, Bayesian inverse problems, and conditional generation.</p></section>
+    <section><h3>Teaching</h3><p>I led Calculus I and II review sessions and supervised tutors at UConn’s Quantitative Learning Center from September 2025 through May 2026. I also taught as a teaching assistant for Calculus I (MATH 1131Q) and Mathematics for Business and Economics (MATH 1070Q).</p></section>
+    <section><h3>Honors and support</h3><p>NSF-supported Student Travel Award, PMAPS 2026<br>Predoctoral Scholarship, University of Connecticut, 2025<br>Doctoral researcher, NSF–DOE Algorithms for Modern Power Systems (DMS-2229108)</p></section>
+    <section><h3>Conferences and workshops</h3><p>2026 · Bayesian Inverse Problems and Uncertainty Quantification, ICERM, Brown University<br>2025 · East Coast Optimization Meeting, George Mason University<br>2024 · Interacting Particle Systems, ICERM, Brown University</p></section>
+    <section id="earlier"><h3>Earlier talks and posters</h3>
+      <p>Jan 2025 · Asymptotic Optimality of a Variational Pathwise Filter for Two-Time-Scale Markovian Switching Systems<br>Talk · Graduate Research Forum · UConn</p>
+      <p>Oct 2024 · Deep Optimal Control Approach to Path Estimation of Nonlinear Filtering<br>Poster · SIAM Conference on Mathematics of Data Science · Atlanta, GA</p>
+      <p>Sep 2024 · Numerical Solutions of Optimal Stopping Problems for a Class of Hybrid Stochastic Systems<br>Invited talk · 7th Berlin Workshop on Mathematical Finance for Young Researchers · Berlin</p>
+      <p>2024 · Deep Optimal Control Approach to Path Estimation of Nonlinear Filtering<br>Poster · NSF ATD/AMPS Joint PI Workshop</p>
+      <p>2023 · Learning-Based Parameter Inference for State-Space Models<br>Poster · NSF ATD/AMPS Joint PI Workshop · George Mason University</p>
+    </section>
+  </dialog>
+</body>
+</html>

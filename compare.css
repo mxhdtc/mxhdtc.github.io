@@ -1,0 +1,135 @@
+html:has(.fv-view[open]), body:has(.fv-view[open]) { overflow: hidden; }
+.fv-view, .fv-view * { box-sizing: border-box; }
+dialog.fv-view {
+  --gap: clamp(14px, 2.2vw, 24px);
+  --photo: clamp(340px, 100dvh - 132px, 580px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 32px), calc(var(--photo) + 320px + 3 * var(--gap)));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0 var(--gap) var(--gap);
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #0c2143;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 85px #000e2f45;
+}
+.fv-view::backdrop { background: rgba(0, 14, 47, .74); }
+.fv-view .fv-head, .fv-view .fv-controls, .fv-view .fv-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fv-view .fv-head {
+  position: sticky;
+  top: 0;
+  padding-block: 10px;
+  z-index: 2;
+  background: #fff;
+}
+.fv-view h2#fv-title { margin: 0; color: #000e2f; font-size: 20px; line-height: 1.25; letter-spacing: -.03em; font-weight: 600; }
+.fv-view #fv-title span { margin-left: 6px; font-size: 14px; font-weight: 400; color: #40536a; letter-spacing: 0; }
+.fv-view button {
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  min-width: 40px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 21px;
+  color: #0c2143;
+  background: white;
+  border: 1px solid #d9e1ea;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.fv-view button.fv-close { font-size: 26px; border: 0; }
+.fv-view button:hover { background: #edf5fc; }
+.fv-view :is(button, a):focus-visible { outline: 3px solid #1467a9; outline-offset: 2px; }
+.fv-view .fv-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--gap); align-items: center; }
+.fv-view .fv-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #edf3fa;
+  border-radius: 8px;
+  user-select: none;
+}
+.fv-view .fv-stage img, .fv-view .fv-stage input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.fv-view .fv-source { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.fv-view .fv-tags { position: absolute; top: 12px; left: 12px; right: 12px; }
+.fv-view .fv-tags span { background: #000e2fcc; color: white; border-radius: 4px; padding: 4px 9px; font-size: 12px; }
+.fv-view .fv-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 5px #0005;
+}
+.fv-view .fv-split span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #000e2f;
+  font-size: 21px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 8px #0003;
+}
+.fv-view .fv-stage input {
+  appearance: none;
+  -webkit-appearance: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.fv-view .fv-stage input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 40px; }
+.fv-view .fv-stage input::-moz-range-thumb { width: 1px; height: 40px; border: 0; }
+.fv-view .fv-stage:has(:focus-visible) { outline: 3px solid #1467a9; outline-offset: 3px; }
+.fv-view .fv-panel { display: grid; align-content: center; gap: 16px; }
+.fv-view .fv-controls [role=status] { flex: 1; font-weight: 500; font-size: 17px; line-height: 1.35; }
+.fv-view small { display: block; font-size: 12px; font-weight: 400; color: #40536a; }
+.fv-view .fv-controls small { color: #1467a9; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.fv-view #fv-help { color: #40536a; font-size: 14px; line-height: 1.45; margin: 0; }
+.fv-view .fv-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.fv-view .fv-options button { font-size: 14px; }
+.fv-view button[aria-pressed=true] { background: #000e2f; color: #fff; border-color: #000e2f; }
+.fv-view .fv-credit a { display: inline-block; color: #1467a9; font-weight: 500; font-size: 14px; margin-bottom: 5px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 759px) {
+  dialog.fv-view { width: min(480px, 100% - 20px); max-height: calc(100dvh - 20px); }
+  .fv-view .fv-body { grid-template-columns: 1fr; }
+  .fv-view .fv-panel { gap: 10px; }
+  .fv-view .fv-stage { width: min(100%, max(232px, 100dvh - 445px)); justify-self: center; }
+  .fv-view .fv-head { padding-block: 6px; }
+  .fv-view .fv-controls [role=status] { font-size: 16px; }
+  .fv-view .fv-options button { font-size: 13px; }
+  .fv-view #fv-help { font-size: 13px; }
+}
