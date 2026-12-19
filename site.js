@@ -61,39 +61,66 @@
   const normal = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(tau * Math.random());
   const bell = z => Math.exp(-0.5 * z * z);
 
-  // Kinetic Langevin in a quadratic potential, in dimensionless time.
-  // A symmetric kick–drift–OU–drift–kick step gives continuous-looking
-  // position paths without putting independent jitter on the rendered line.
-  function advance(s, dt, friction) {
-    const half = dt / 2;
-    s.v -= half * s.q;
-    s.q += half * s.v;
-    const decay = Math.exp(-friction * dt);
-    s.v = decay * s.v + Math.sqrt(1 - decay * decay) * normal();
-    s.q += half * s.v;
-    s.v -= half * s.q;
-  }
+  const duration = 24, steps = duration * 10;
+  let seconds = 0;
 
-  // Each density is translated and dilated. The inverse scale on the
-  // height keeps the integral of each original curve constant.
-  const coral = {loc:{q:0, v:1.15}, spread:{q:0, v:-0.86}, color:'#ffac94', tint:'#ffa285'};
-  const cyan = {loc:{q:0, v:-1.22}, spread:{q:-0.9, v:1.3}, color:'#92efff', tint:'#8edfff'};
-  const curves = [coral, cyan];
-  function evolve(dt) {
-    for (const c of curves) {
-      advance(c.loc, dt * 0.58, 0.87);
-      advance(c.spread, dt * 0.77, 1.06);
+  // Sample underdamped Langevin paths in a harmonic potential. Replay
+  // one period of noise during warm-up to settle onto a closed orbit.
+  // Cyclic cubic interpolation matches both position and velocity at 0.
+  function langevin(speed, friction) {
+    const dt = speed * duration / steps, decay = Math.exp(-friction * dt);
+    const noise = Float32Array.from({length:steps}, () => Math.sqrt(1 - decay * decay) * normal());
+    const path = new Float32Array(steps);
+    let q = 0, v = 0;
+    for (let cycle = 0; cycle < 4; cycle++) {
+      for (let i = 0; i < steps; i++) {
+        path[i] = q;
+        v -= dt * q / 2;
+        q += dt * v / 2;
+        v = decay * v + noise[i];
+        q += dt * v / 2;
+        v -= dt * q / 2;
+      }
     }
-    coral.peak = 297 + 54 * Math.tanh(coral.loc.q);
-    coral.scale = Math.exp(0.21 * Math.tanh(coral.spread.q));
-    cyan.peak = 457 + 48 * Math.tanh(cyan.loc.q);
-    cyan.scale = 1 + 0.16 * (Math.tanh(cyan.spread.q) + Math.tanh(0.9));
+    return phase => {
+      const u = phase * steps, i = Math.floor(u), f = u - i;
+      const a = path[(i + steps - 1) % steps], b = path[i % steps];
+      const c = path[(i + 1) % steps], d = path[(i + 2) % steps];
+      return b + f * 0.5 * (c - a + f * (2*a - 5*b + 4*c - d + f * (3*(b - c) + d - a)));
+    };
   }
-  cyan.height = x => 224 / cyan.scale * bell((x - cyan.peak) / (61 * cyan.scale));
-  coral.height = x => {
-    const ratio = 1 + (x - coral.peak) / (177 * coral.scale);
-    return ratio > 0 ? 137 / coral.scale * bell(Math.log(ratio) / 0.5) : 0;
-  };
+  function fluctuation(speed) {
+    const path = langevin(speed, 1.1);
+    return phase => Math.tanh((path(phase) - path(0)) * 0.65);
+  }
+  // Each color is a mixture. Its components coincide at the start, then
+  // separate smoothly. Scaling by 1 / width preserves the area throughout.
+  function mixture(color, tint, kernel, weight) {
+    const c = {color, tint, weight, drift:fluctuation(0.68), spread:fluctuation(0.91)};
+    c.height = x => (1 - weight) * kernel((x - c.first) / c.scale) / c.scale
+      + weight * kernel((x - c.second) / c.width) / c.width;
+    return c;
+  }
+  const coral = mixture('#ffac94', '#ffa285', x =>
+    x <= -177 ? 0 : 137 * bell(Math.log1p(x / 177) / 0.5), 0.40);
+  const cyan = mixture('#92efff', '#8edfff', x => 224 * bell(x / 61), 0.44);
+  const curves = [coral, cyan];
+  function evolve(phase) {
+    const t = tau * phase, wave = Math.sin(t), sway = Math.sin(2 * t);
+    for (const c of curves) {
+      const blue = c === cyan;
+      const split = Math.max(0, blue ? wave : -wave) ** 2;
+      const separation = (blue ? -154 : 164) * split;
+      c.center = (blue ? 457 - 29*sway - 16*wave : 297 + 32*sway - 8*wave)
+        + 12 * c.drift(phase);
+      c.first = c.center - c.weight * separation;
+      c.second = c.first + separation;
+      c.scale = blue
+        ? 1 + 0.20 * wave * wave + 0.024 * c.spread(phase) - 0.38 * split
+        : 1 - 0.10 * sway + 0.13 * wave * wave + 0.06 * c.spread(phase) - 0.42 * split;
+      c.width = c.scale * (1 - (blue ? 0.07 : 0.15) * split);
+    }
+  }
 
   const grid = [];
   for (let x = 10; x < W; x += 12) {
@@ -107,7 +134,8 @@
   // The latent sample coordinates also follow Langevin paths. For coral
   // the lognormal mode is exp(mu - sigma²), hence the 0.25 shift.
   const samples = Array.from({length:560}, (_, i) => ({
-    curve:curves[i % 2], q:normal(), v:normal(),
+    curve:curves[i % 2], path:langevin(0.46, 1.25),
+    secondary:Math.random() < curves[i % 2].weight,
     offset:(Math.random() - 0.4) * Math.random() * 93,
     radius:0.32 + Math.random() * 1.1, alpha:0.27 + Math.random() * 0.6
   }));
@@ -130,12 +158,12 @@
     ctx.arc(x, y, r, 0, tau);
     ctx.fill();
   }
-  function halftone(dt) {
+  function halftone(phase) {
     ctx.save();
     for (const {x, dots} of grid) {
       const yBlue = base - cyan.height(x), yRed = base - coral.height(x);
-      const cool = 0.9 * bell((x - cyan.peak - 13) / 185);
-      const warm = 0.84 * bell((x - coral.peak - 37) / 129);
+      const cool = 0.9 * bell((x - cyan.center - 13) / 185);
+      const warm = 0.84 * bell((x - coral.center - 37) / 129);
       for (const d of dots) {
         const a = cool * bell((d.y - yBlue) / 28);
         const b = warm * bell((d.y - yRed) / 23);
@@ -146,9 +174,9 @@
       }
     }
     for (const p of samples) {
-      advance(p, dt * 0.46, 1.25);
-      const c = p.curve;
-      const x = c.peak + c.scale * (c === cyan ? 61 * p.q : 177 * Math.expm1(0.25 + 0.5 * p.q));
+      const c = p.curve, q = p.path(phase);
+      const z = c === cyan ? 61 * q : 177 * Math.expm1(0.25 + 0.5 * q);
+      const x = p.secondary ? c.second + c.width * z : c.first + c.scale * z;
       if (x < 130 || x > W) continue;
       dot(x, base - c.height(x) + p.offset, p.radius, c === cyan ? '#c6f9ff' : '#ffe0b5', p.alpha);
     }
@@ -156,12 +184,17 @@
   }
   function trace(c) {
     const ridge = new Path2D();
-    for (let x = 46; x <= W + 2; x += 2) ridge.lineTo(x, base - c.height(x));
+    let top = base;
+    for (let x = 46; x <= W + 2; x += 2) {
+      const y = base - c.height(x);
+      top = Math.min(top, y);
+      ridge.lineTo(x, y);
+    }
     const shade = new Path2D(ridge);
     shade.lineTo(W + 2, base + 10);
     shade.lineTo(46, base + 10);
     shade.closePath();
-    const fill = ctx.createLinearGradient(0, base - c.height(c.peak), 0, base + 10);
+    const fill = ctx.createLinearGradient(0, top, 0, base + 10);
     fill.addColorStop(0, c.tint + '66');
     fill.addColorStop(1, c.tint + '00');
     ctx.save();
@@ -187,13 +220,15 @@
     ctx.restore();
   }
   function draw(dt) {
-    evolve(dt);
+    seconds = (seconds + dt) % duration;
+    const phase = seconds / duration;
+    evolve(phase);
     ctx.clearRect(0, 0, W, H);
     glow(427, 174, 264, 211, '#163ca7', 0.74);
-    glow(cyan.peak + 93, 98, 196, 218, '#2fbaff', 0.39);
-    glow(coral.peak - 29, 175, 170 * coral.scale, 153, '#f24776', 0.44);
-    glow(coral.peak + 59, 223, 219, 164, '#ff8657', 0.44);
-    glow(cyan.peak + 16, 179, 110 * cyan.scale, 182, '#83e8ff', 0.55);
+    glow(cyan.center + 93, 98, 196, 218, '#2fbaff', 0.39);
+    glow(coral.first - 29, 175, 170 * coral.scale, 153, '#f24776', 0.44);
+    glow(coral.second + 59, 223, 219, 164, '#ff8657', 0.44);
+    glow(cyan.first + 16, 179, 110 * cyan.scale, 182, '#83e8ff', 0.55);
     glow(679, 236, 130, 132, '#1f62c3', 0.43);
     halftone(dt);
     curves.forEach(trace);
